@@ -334,6 +334,11 @@ a:focus-visible {
   transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+.hero-art-main img.project-image-contain {
+  object-fit: contain;
+  background: #e9e6dd;
+}
+
 .hero-art-main:hover img {
   transform: scale(1.025);
 }
@@ -362,6 +367,14 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
+.hero-stamp span:last-child {
+  max-width: 90px;
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
 .hero-stamp strong {
   font-family: var(--serif);
   font-size: 19px;
@@ -378,6 +391,48 @@ a:focus-visible {
   font-size: 9px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.hero-carousel-controls {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: #77786e;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-carousel-buttons {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.hero-carousel-buttons button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.hero-carousel-buttons button:hover {
+  border-color: var(--ink);
+  background: #ebe8de;
+}
+
+.hero-carousel-buttons button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .intro-strip {

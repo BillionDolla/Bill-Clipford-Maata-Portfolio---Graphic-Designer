@@ -11,8 +11,12 @@ import {
   ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   MapPin,
   Menu,
+  Pause,
+  Play,
   Sparkles,
   X,
 } from "lucide-react";
@@ -311,8 +315,12 @@ export default function Portfolio() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [copyrightYear, setCopyrightYear] = useState<number | null>(null);
+  const [featuredIndex, setFeaturedIndex] = useState(0);
+  const [featuredPaused, setFeaturedPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const closeDialog = () => setSelectedProject(null);
+  const featuredProject = portfolioProjects[featuredIndex];
 
   const filteredProjects =
     activeCategory === "All Projects"
@@ -328,6 +336,16 @@ export default function Portfolio() {
     );
     return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (featuredPaused || reduceMotion || portfolioProjects.length < 2) return;
+
+    const timer = window.setInterval(() => {
+      setFeaturedIndex((index) => (index + 1) % portfolioProjects.length);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, [featuredPaused, reduceMotion]);
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -426,23 +444,89 @@ export default function Portfolio() {
               Tubigon, Bohol, Philippines
             </div>
           </div>
-          <div className="hero-art">
-            <div className="hero-art-main">
+          <div
+            className="hero-art"
+            role="region"
+            aria-label="Featured portfolio projects"
+            aria-roledescription="carousel"
+          >
+            <div
+              className="hero-art-main"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${featuredIndex + 1} of ${portfolioProjects.length}: ${featuredProject.title}`}
+            >
               <ArtworkImage
-                src="/images/branding/ziks-jersey-identity-board.png"
-                alt="ZIK'S JERSEY visual identity board with a geometric brand mark, bold typography, orange and navy palette, and sportswear application"
+                key={featuredProject.id}
+                src={featuredProject.image}
+                alt={featuredProject.alt}
                 sizes="(max-width: 680px) 90vw, (max-width: 900px) 42vw, 540px"
-                priority
+                priority={featuredIndex === 0}
+                className={
+                  featuredProject.imageFit === "contain"
+                    ? "project-image-contain"
+                    : undefined
+                }
               />
             </div>
-            <div className="hero-stamp" aria-label="Featured brand identity">
+            <div className="hero-stamp" aria-hidden="true">
               <span>Featured</span>
-              <strong>Identity</strong>
-              <span>ZIK&apos;S</span>
+              <strong>Project</strong>
+              <span>{featuredProject.title}</span>
             </div>
             <div className="hero-image-caption">
-              <span>ZIK&apos;S JERSEY — visual identity</span>
-              <span>01 / 06</span>
+              <span>{featuredProject.title}</span>
+              <span>
+                {String(featuredIndex + 1).padStart(2, "0")} /{" "}
+                {String(portfolioProjects.length).padStart(2, "0")}
+              </span>
+            </div>
+            <div className="hero-carousel-controls">
+              <span>{featuredProject.category}</span>
+              <div className="hero-carousel-buttons">
+                <button
+                  type="button"
+                  aria-label="Show previous featured project"
+                  onClick={() =>
+                    setFeaturedIndex(
+                      (index) =>
+                        (index - 1 + portfolioProjects.length) %
+                        portfolioProjects.length,
+                    )
+                  }
+                >
+                  <ChevronLeft size={16} strokeWidth={1.6} />
+                </button>
+                <button
+                  type="button"
+                  aria-label={
+                    reduceMotion
+                      ? "Automatic featured projects are disabled by your motion preference"
+                      : featuredPaused
+                      ? "Resume automatic featured projects"
+                      : "Pause automatic featured projects"
+                  }
+                  disabled={Boolean(reduceMotion)}
+                  onClick={() => setFeaturedPaused((paused) => !paused)}
+                >
+                  {featuredPaused || reduceMotion ? (
+                    <Play size={14} strokeWidth={1.6} />
+                  ) : (
+                    <Pause size={14} strokeWidth={1.6} />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  aria-label="Show next featured project"
+                  onClick={() =>
+                    setFeaturedIndex(
+                      (index) => (index + 1) % portfolioProjects.length,
+                    )
+                  }
+                >
+                  <ChevronRight size={16} strokeWidth={1.6} />
+                </button>
+              </div>
             </div>
           </div>
         </section>
