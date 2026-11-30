@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bill Clipford Maata — Creative Portfolio
 
-## Getting Started
+A responsive Next.js portfolio for graphic design, print, branding, digital
+design, and visual communication. Project context is described individually;
+brand names and marks shown in supplied artwork do not imply endorsement. The
+Individual product-ad concepts are not affiliated with or commissioned by the
+featured brands.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Create a production build
+with `npm run build`, then preview it locally with `npm run start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Personalize the portfolio
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Update the contact email in `src/app/portfolio.tsx` if it changes.
+- Optionally set `NEXT_PUBLIC_SITE_URL` to the canonical site origin (for
+  example, the custom domain) so social metadata uses that URL. Vercel's
+  deployment URL is used automatically when the variable is not set.
+- Update project copy, categories, tools, skill names, and optional
+  self-assessed skill levels in `src/data/portfolio.ts`.
+- Replace project artwork in `public/images/` as needed. Keep each project's
+  image path and descriptive alt text in sync. The `social-media`, `print`,
+  `branding`, `marketing`, and `digital` folders hold the portfolio images.
+- The Dot & Key and boAt social advertisements are separate case studies in
+  `public/images/social-media/`, along with the supplied Lotus, Herbavore,
+  NuFACE, Special Falooda, and GIGI Laboratories ACNON campaign artwork.
+- The Modern Living print case study uses
+  `public/images/print/modern-living-property-flyer-mockup.png` and
+  `public/images/print/modern-living-property-flyer-design.png`. Listing
+  details shown in that design are illustrative placeholders.
+- The Haveno print concept uses
+  `public/images/print/haveno-property-flyer-hand-mockup.jpg` and
+  `public/images/print/haveno-property-flyer-presentation.jpg`. Brand and
+  listing details are illustrative placeholders.
+- The ZIK'S JERSEY identity project uses the supplied artwork in
+  `public/images/branding/`.
+- The ARKAN identity presentation uses the supplied images in
+  `public/images/branding/`.
+- The individual marketing-material projects use the supplied images in
+  `public/images/marketing/`.
+- The supplied digital-design artwork is organized into separate visual
+  categories in `public/images/digital/`; its image-only previews do not add
+  project descriptions.
+- Update `src/app/opengraph-image.tsx` if the share-card identity changes.
 
-## Learn More
+Print concepts intentionally do not claim dimensions, bleed, margins, color
+profiles, resolution, or PDF output settings. Confirm those details with the
+selected print provider before preparing production artwork.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push the project to a GitHub repository.
+2. In Vercel, choose **Add New → Project** and import the repository.
+3. Keep the detected Next.js framework and default build settings.
+4. Deploy. Vercel builds the App Router app and serves the optimized static
+   artwork and generated social images.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project does not require environment variables or external image-host
+configuration.
